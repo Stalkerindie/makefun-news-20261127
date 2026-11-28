@@ -45,21 +45,24 @@ def draw_euro(d, cx, cy, col):
 
 
 def draw_ship(d, cx, cy, col):
-    d.polygon([(cx - 30, cy + 8), (cx + 30, cy + 8), (cx + 20, cy + 22),
-               (cx - 20, cy + 22)], fill=col)
-    d.rectangle([cx - 16, cy - 12, cx + 8, cy + 8], fill=col)
-    d.rectangle([cx + 12, cy - 20, cx + 18, cy + 8], fill=col)
-    for dy in (30, 38):
-        d.arc([cx - 32, cy + dy - 8, cx - 8, cy + dy + 8], 0, 180, fill=col, width=3)
-        d.arc([cx - 4, cy + dy - 8, cx + 20, cy + dy + 8], 0, 180, fill=col, width=3)
+    d.polygon([(cx - 28, cy + 6), (cx + 28, cy + 6), (cx + 19, cy + 19),
+               (cx - 19, cy + 19)], fill=col)
+    d.rectangle([cx - 15, cy - 13, cx + 7, cy + 6], fill=col)
+    d.rectangle([cx + 11, cy - 21, cx + 17, cy + 6], fill=col)
+    for dy in (26, 33):
+        d.arc([cx - 30, cy + dy - 7, cx - 8, cy + dy + 7], 0, 180, fill=col, width=4)
+        d.arc([cx - 4, cy + dy - 7, cx + 18, cy + dy + 7], 0, 180, fill=col, width=4)
 
 
 def draw_cloud(d, cx, cy, col):
     d.ellipse([cx - 30, cy - 6, cx + 6, cy + 22], fill=col)
     d.ellipse([cx - 12, cy - 20, cx + 24, cy + 16], fill=col)
     d.ellipse([cx + 6, cy - 4, cx + 32, cy + 22], fill=col)
-    d.rectangle([cx - 8, cy + 10, cx + 10, cy + 28], fill=(255, 255, 255))
-    d.arc([cx - 5, cy + 2, cx + 7, cy + 16], 180, 360, fill=(255, 255, 255), width=3)
+    d.rectangle([cx - 22, cy + 8, cx + 24, cy + 22], fill=col)
+    # White lightning bolt: a breach, not a padlock.
+    d.polygon([(cx + 2, cy - 10), (cx - 8, cy + 8), (cx - 1, cy + 8),
+               (cx - 4, cy + 20), (cx + 8, cy + 2), (cx + 1, cy + 2)],
+              fill=(255, 255, 255))
 
 
 def draw_bowl(d, cx, cy, col):
@@ -124,18 +127,24 @@ def main():
         cy = y0 + (i // 2) * (ch + gap)
         d.rectangle([cx, cy, cx + cw, cy + ch], fill=CARD, outline=INK, width=2)
         d.rectangle([cx, cy, cx + cw, cy + 12], fill=col)
-        d.ellipse([cx + 18, cy + 36, cx + 102, cy + 120], outline=col, width=3)
-        icon(d, cx + 60, cy + 78, col)
-        tx = cx + 118
-        d.text((tx, cy + 38), kicker, font=font(SANS_B, 16), fill=col)
-        y = cy + 66
-        for line in wrap(d, head, font(SERIF_B, 33), cw - 138):
-            d.text((tx, y), line, font=font(SERIF_B, 33), fill=INK)
-            y += 40
-        y += 6
-        for line in wrap(d, sub, font(SANS, 21), cw - 138):
-            d.text((tx, y), line, font=font(SANS, 21), fill=(40, 38, 34))
-            y += 27
+        d.ellipse([cx + 14, cy + 34, cx + 90, cy + 110], outline=col, width=3)
+        icon(d, cx + 52, cy + 72, col)
+        tx = cx + 102
+        text_w = cw - 120
+        d.text((tx, cy + 32), kicker, font=font(SANS_B, 16), fill=col)
+        num = f"{i + 1:02d}"
+        num_f = font(SANS_B, 16)
+        d.text((cx + cw - 18 - d.textlength(num, font=num_f), cy + 32),
+               num, font=num_f, fill=col)
+        y = cy + 58
+        for line in wrap(d, head, font(SERIF_B, 36), text_w):
+            d.text((tx, y), line, font=font(SERIF_B, 36), fill=INK)
+            y += 42
+        d.line([(tx, y + 2), (tx + text_w, y + 2)], fill=col, width=2)
+        y += 10
+        for line in wrap(d, sub, font(SANS, 22), text_w):
+            d.text((tx, y), line, font=font(SANS, 22), fill=(40, 38, 34))
+            y += 28
     d.text((512, 1006), "27 November 2026 · Original artwork drawn in code · No photographs",
            font=font(SANS, 16), fill=MUTED, anchor="mm")
     img.save("entry.png", format="PNG")
